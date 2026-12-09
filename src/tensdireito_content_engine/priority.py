@@ -148,6 +148,11 @@ DEFAULT_FOREIGN_TERMS = (
     "ucrania",
     "venezuela",
     "argentina",
+    # Termos só brasileiros (DEC-075): "Tarifa Social … Aneel", "INSS", "FGTS".
+    "inss",
+    "fgts",
+    "aneel",
+    "bolsa familia",
 )
 
 
@@ -165,6 +170,7 @@ class Rule(StrEnum):
 
     HIGH_TITLE = "termo forte no título"
     FOREIGN = "outro país no título"
+    EXCLUDED_ORIGIN = "origem fora de Portugal"
     OFFICIAL_SUMMARY = "fonte oficial com termo forte no resumo"
     OFFICIAL = "fonte oficial"
     AMBIGUOUS_TITLE = "termo ambíguo no título"

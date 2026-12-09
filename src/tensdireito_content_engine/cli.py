@@ -337,11 +337,12 @@ def _funnel_markdown(result: DailyResult) -> list[str]:
     for article in review:
         by_rule[article.priority_rule] = by_rule.get(article.priority_rule, 0) + 1
     lines += [f"| ↳ {_md_cell(rule)} | {n} |" for rule, n in sorted(by_rule.items())]
-    lines += [
-        f"| Prioridade baixa (arquivada) | {counts[Priority.LOW.value]} |",
-        f"| Rascunhos novos nesta execução | {result.drafts_created} |",
-        "",
-    ]
+    lines.append(f"| Prioridade baixa (arquivada) | {counts[Priority.LOW.value]} |")
+    # DEC-075: quantas das arquivadas são de origem brasileira (ou outra excluída).
+    excluded = sum(1 for a in result.articles if a.priority_rule == Rule.EXCLUDED_ORIGIN.value)
+    if excluded:
+        lines.append(f"| ↳ {_md_cell(Rule.EXCLUDED_ORIGIN.value)} | {excluded} |")
+    lines += [f"| Rascunhos novos nesta execução | {result.drafts_created} |", ""]
     not_drafted = [a for a in high if a.decision != DECISION_DRAFT]
     if not_drafted:
         lines += _article_table(

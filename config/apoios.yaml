@@ -46,6 +46,8 @@ areas:
       - licença parental
       - creche gratuita
       - garantia para a infância
+      # DEC-075: pesquisas com vocabulário só português (menos resultados do Brasil).
+      - Fundo de Garantia de Alimentos
 
   apoios_escolares:
     nome: Apoios Escolares
@@ -70,6 +72,8 @@ areas:
       - manuais escolares gratuitos
       - propinas ensino superior
       - passe sub-23
+      # DEC-075: pesquisas com vocabulário só português (menos resultados do Brasil).
+      - complemento de alojamento estudantes
 
   trabalho_rendimento:
     nome: Trabalho e Rendimento
@@ -103,6 +107,10 @@ areas:
       - IEFP apoios
       - trabalhadores independentes segurança social
       - lei laboral código do trabalho
+      # DEC-075: pesquisas com vocabulário só português (menos resultados do Brasil).
+      - salário mínimo concertação social
+      - função pública aumentos salariais
+      - Fundo de Garantia Salarial
 
   habitacao:
     nome: Habitação
@@ -129,6 +137,8 @@ areas:
       - IMT jovem
       - atualização das rendas
       - IMI isenção
+      # DEC-075: pesquisas com vocabulário só português (menos resultados do Brasil).
+      - Programa de Arrendamento Acessível
 
   energia_consumo:
     nome: Energia e Consumo
@@ -145,6 +155,8 @@ areas:
       - tarifa social de energia
       - apoio famílias vulneráveis
       - fatura da luz preço eletricidade
+      # DEC-075: pesquisas com vocabulário só português (menos resultados do Brasil).
+      - tarifa social eletricidade ERSE
 
   idosos_incapacidade_cuidadores:
     nome: Idosos, Incapacidade e Cuidadores
@@ -197,6 +209,9 @@ areas:
       - pensão de sobrevivência
       - suplemento extraordinário pensões
       - Caixa Geral de Aposentações
+      # DEC-075: pesquisas com vocabulário só português (menos resultados do Brasil).
+      - subsídio de Natal pensionistas
+      - pensionistas Segurança Social
 
   saude:
     nome: Saúde
@@ -212,6 +227,8 @@ areas:
       - SNS utentes apoio
       - cheque-dentista
       - comparticipação medicamentos
+      # DEC-075: pesquisas com vocabulário só português (menos resultados do Brasil).
+      - ADSE beneficiários
 
   impostos:
     nome: Impostos e Orçamento
@@ -226,6 +243,9 @@ areas:
       - IRS escalões reembolso
       - Orçamento do Estado 2027
       - retenção na fonte
+      # DEC-075: pesquisas com vocabulário só português (menos resultados do Brasil).
+      - IRS automático
+      - Autoridade Tributária IRS
 
   seguranca_social_servicos:
     nome: Segurança Social e Serviços
@@ -241,6 +261,8 @@ areas:
       - Segurança Social pagamentos
       - apoios sociais Portugal
       - prestações sociais
+      # DEC-075: pesquisas com vocabulário só português (menos resultados do Brasil).
+      - Segurança Social Direta
 
   igualdade_vitimas:
     nome: Igualdade e Proteção
@@ -262,6 +284,10 @@ prioridade:
   alta: []
   rever: []
   outros_paises: []
+  # DEC-075: origens excluídas além das predefinições de
+  # src/tensdireito_content_engine/origin.py (`.br`, `globo.com`, `msn.com/pt-br`…).
+  # Formas: `.xx` (domínio de topo), `dominio.com` (e subdomínios), `dominio.com/caminho`.
+  origens_excluidas: []
 
 # Pesquisas por organismo: notícias indexadas a partir dos sites oficiais.
 pesquisas_por_site:
