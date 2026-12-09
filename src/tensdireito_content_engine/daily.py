@@ -22,7 +22,14 @@ from tensdireito_content_engine.normalize import (
     normalize_raw_item,
 )
 from tensdireito_content_engine.normalize_command import run_normalize
-from tensdireito_content_engine.priority import Priority, classify, load_priority_terms
+from tensdireito_content_engine.origin import excluded_origin, load_excluded_origins
+from tensdireito_content_engine.priority import (
+    Priority,
+    PriorityDecision,
+    Rule,
+    classify,
+    load_priority_terms,
+)
 from tensdireito_content_engine.publish.whatsapp import WhatsAppMessage, format_whatsapp_message
 from tensdireito_content_engine.scoring import load_topic_terms, score_item
 from tensdireito_content_engine.similarity import same_topic
@@ -144,6 +151,7 @@ def run_daily(
     topics = load_topic_terms(Path(config_path).parent / TOPICS_FILENAME)
     topic_map = load_topic_map(Path(config_path).parent / TOPICS_FILENAME)
     priority_terms = load_priority_terms(Path(config_path).parent / TOPICS_FILENAME)
+    excluded_origins = load_excluded_origins(Path(config_path).parent / TOPICS_FILENAME)
 
     candidates: list[tuple[StoredRawItem, NormalizedItem]] = []
     scores_by_raw_item: dict[int, float] = {}
@@ -197,6 +205,9 @@ def run_daily(
         stored = records_by_item[id(item)]
         # DEC-063: a prioridade substitui o limiar 65 como critério; o score só ordena.
         decision = classify(item.title, item.text, stored.source_tier, priority_terms)
+        # DEC-075: notícias brasileiras (domínio .br, R$ no título…) ficam arquivadas.
+        if reason := excluded_origin(item.raw_item.url, item.title, excluded_origins):
+            decision = PriorityDecision(Priority.LOW, reason, Rule.EXCLUDED_ORIGIN)
         articles.append(
             DailyArticle(
                 title=item.title,

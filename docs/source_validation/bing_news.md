@@ -89,3 +89,8 @@
 
 Nos seis runs de recolha lidos da base (2026-10-11 e 2026-10-12, até ao run das 15:19 UTC), estas pesquisas responderam sem erro e sem nenhuma notícia em todos: `bn-site-cga`, `bn-site-dges`, `bn-site-financas`, `bn-site-iefp`, `bn-site-parlamento`, `bn-site-portaldahabitacao`, `bn-site-seg-social`. O Bing Notícias não indexa estes sites oficiais como fonte de notícias. Passam a `INACTIVE` por decisão do pull request; as fontes oficiais entram na fase 4 pelo mecanismo próprio de cada uma. `bn-site-portugal` devolve notícias e mantém-se `ACTIVE`.
 
+
+## 2026-12-09 — DEC-075
+
+- As pesquisas devolvem notícias brasileiras apesar de `setlang=pt-PT&cc=PT` (ex.: istoedinheiro.com.br, portal6.com.br, massa.com.br, melhorinvestimento.net, msn.com/pt-br). Passam a ser arquivadas no `daily` pela origem (`origin.py`).
+- 13 endpoints novos, `ACTIVE` a pedido do Nuno, V1–V5 pendentes: bn-fundo-de-garantia-de-alimentos, bn-complemento-de-alojamento-estudantes, bn-salario-minimo-concertacao-social, bn-funcao-publica-aumentos-salariais, bn-fundo-de-garantia-salarial, bn-programa-de-arrendamento-acessivel, bn-tarifa-social-eletricidade-erse, bn-subsidio-de-natal-pensionistas, bn-pensionistas-seguranca-social, bn-adse-beneficiarios, bn-irs-automatico, bn-autoridade-tributaria-irs, bn-seguranca-social-direta.

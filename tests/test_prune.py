@@ -37,5 +37,6 @@ def test_cli_prune_without_database_is_ok(tmp_path):
 
 def test_cli_prune_command(tmp_path, capsys):
     db = database_with_unverified_draft(tmp_path)
-    assert main(["--db", str(db), "prune", "--days", "60"]) == 0
+    # O item do fixture tem data fixa (NOW); um prazo longo não depende do dia em que corre.
+    assert main(["--db", str(db), "prune", "--days", "36500"]) == 0
     assert "0 itens" in capsys.readouterr().out

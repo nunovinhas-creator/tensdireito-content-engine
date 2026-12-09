@@ -743,3 +743,41 @@ def test_drafts_are_capped_per_run_and_the_rest_is_reported(monkeypatch, tmp_pat
     limited = report.count(f"Decisão: limite de {MAX_DRAFTS_PER_RUN} rascunhos por run")
     assert limited == len(items) - MAX_DRAFTS_PER_RUN
     assert f"Prioridade alta sem rascunho ({limited})" in summary
+
+
+def test_brazilian_news_is_archived_and_never_drafted(monkeypatch, tmp_path, capsys):
+    # DEC-075: as pesquisas do Bing devolvem também notícias do Brasil.
+    sources = config_dir(tmp_path / "config", "news_feed")
+    items = [
+        item(
+            "news_feed",
+            title="Tarifa Social: prazo do cadastro adiado para 30 de abril de 2027",
+            url="https://massa.com.br/servicos/tarifa-social-de-energia-eletrica/",
+            raw="<item><description>Texto br.</description></item>",
+        ),
+        item(
+            "news_feed",
+            title="Salário mínimo pode chegar a R$ 1.744 em 2027",
+            url="https://news.example/salario",
+            raw="<item><description>Texto reais.</description></item>",
+        ),
+        item(
+            "news_feed",
+            title="Segurança Social paga hoje subsídio de desemprego",
+            url="https://news.example/pt",
+            raw="<item><description>Texto pt.</description></item>",
+        ),
+    ]
+    code, db, report, summary = _invoke_with_summary(
+        monkeypatch, tmp_path, sources, FakeRss(lambda _: items)
+    )
+    capsys.readouterr()
+
+    assert code == 0
+    with sqlite3.connect(db) as connection:
+        drafts = connection.execute("SELECT COUNT(*) FROM whatsapp_draft").fetchone()
+    assert drafts == (1,)
+    assert "Prioridade: alta 1; rever 0; baixa 2" in report
+    assert "Prioridade: baixa — origem fora de Portugal: «massa.com.br» (.br)" in report
+    assert "Prioridade: baixa — origem fora de Portugal: valor em reais (R$) no título" in report
+    assert "| ↳ origem fora de Portugal | 2 |" in summary

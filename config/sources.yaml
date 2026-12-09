@@ -858,6 +858,97 @@
     validated_by: nuno
     url: 'https://www.bing.com/news/search?q=igualdade+salarial+transpar%C3%AAncia&format=rss&setlang=pt-PT&cc=PT'
     redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-fundo-de-garantia-de-alimentos
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=Fundo+de+Garantia+de+Alimentos&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-complemento-de-alojamento-estudantes
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=complemento+de+alojamento+estudantes&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-salario-minimo-concertacao-social
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=sal%C3%A1rio+m%C3%ADnimo+concerta%C3%A7%C3%A3o+social&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-funcao-publica-aumentos-salariais
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=fun%C3%A7%C3%A3o+p%C3%BAblica+aumentos+salariais&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-fundo-de-garantia-salarial
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=Fundo+de+Garantia+Salarial&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-programa-de-arrendamento-acessivel
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=Programa+de+Arrendamento+Acess%C3%ADvel&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-tarifa-social-eletricidade-erse
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=tarifa+social+eletricidade+ERSE&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-subsidio-de-natal-pensionistas
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=subs%C3%ADdio+de+Natal+pensionistas&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-pensionistas-seguranca-social
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=pensionistas+Seguran%C3%A7a+Social&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-adse-beneficiarios
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=ADSE+benefici%C3%A1rios&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-irs-automatico
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=IRS+autom%C3%A1tico&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-autoridade-tributaria-irs
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=Autoridade+Tribut%C3%A1ria+IRS&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
+  - id: bn-seguranca-social-direta
+    endpoint_type: rss
+    endpoint_status: ACTIVE  # DEC-075: activada a pedido do Nuno; V1–V5 pendentes
+    validated_at: '2026-12-09T00:00:00Z'
+    validated_by: nuno
+    url: 'https://www.bing.com/news/search?q=Seguran%C3%A7a+Social+Direta&format=rss&setlang=pt-PT&cc=PT'
+    redirect_is_throttle: true  # DEC-066: o 302/307 do Bing é limitação
   - id: bn-site-seg-social
     endpoint_type: rss
     endpoint_status: INACTIVE  # DEC-073: vazia em todos os runs

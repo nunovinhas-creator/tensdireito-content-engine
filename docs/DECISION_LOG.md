@@ -702,3 +702,13 @@ A lista de referência está em [ROADMAP.md](ROADMAP.md#decisões-pendentes). Re
 - **Estado:** Aceite
 - **Data:** 2026-10-12
 
+
+### DEC-075 — Notícias brasileiras ficam arquivadas; mais pesquisas com vocabulário português
+- **Problema:** As pesquisas do Bing Notícias (`setlang=pt-PT&cc=PT`) devolvem também notícias do Brasil, que chegaram a rascunho e a issue: "Salário mínimo pode chegar a R$ 1.744" (istoedinheiro.com.br), "Tarifa Social: Aneel adia prazo" (melhorinvestimento.net), "pensão alimentícia" (portal6.com.br), entre outras (`.com.br`, `globo.com`, `r7.com`, `msn.com/pt-br`). Termos como "salário mínimo", "tarifa social de energia" ou "pensão" existem nos dois países.
+- **Decisão:**
+  1. Nova verificação de origem (`origin.py`) no `daily`, depois da classificação: domínio `.br`, uma lista de domínios brasileiros fora de `.br` (`globo.com`, `r7.com`, `melhorinvestimento.net`, `revistaoeste.com`, `oliberal.com`, `prensamercosur.org`, `tupi.fm`, `port.pravda.ru`, `dnbrasil.dn.pt`), o caminho `msn.com/pt-br`, ou um valor em reais (`R$ 123`) no título → prioridade baixa (arquivada) com o motivo "origem fora de Portugal: …". Nunca dá rascunho e continua visível no relatório e no funil do resumo (`↳ origem fora de Portugal`). `prioridade.origens_excluidas` em `config/apoios.yaml` acrescenta origens sem mexer no código.
+  2. `inss`, `fgts`, `aneel` e `bolsa familia` juntam-se aos termos de outro país (DEC-063): um título com termo forte e um destes fica em rever.
+  3. 13 pesquisas novas do Bing com vocabulário só português (ERSE, concertação social, função pública, Fundo de Garantia Salarial, Fundo de Garantia de Alimentos, Programa de Arrendamento Acessível, ADSE, IRS automático, Autoridade Tributária, Segurança Social Direta, subsídio de Natal dos pensionistas, complemento de alojamento), acrescentadas a `pesquisas` em `apoios.yaml` e como endpoints `bn-*` em `sources.yaml`. Activadas a pedido do Nuno a 2026-12-09; as verificações V1–V5 continuam pendentes, como nas restantes `bn-*`.
+- **Não feito:** não se alteram os URLs das pesquisas existentes (por exemplo, acrescentar `mkt=pt-PT`) sem confirmar num run que o Bing respeita o parâmetro no feed RSS.
+- **Estado:** Aceite
+- **Data:** 2026-12-09
